@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025年度 流体力学II 期末試験問題</title>
+    <style>
+        
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, 'Times New Roman', 'Noto Serif JP', 'Georgia', serif;
+    line-height: 1.6;
+    color: #333;
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #ffffff;
+}
+h1 {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 5px;
+    border-bottom: 2px solid #333;
+    padding-bottom: 10px;
+}
+.exam-meta {
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 30px;
+}
+h2 {
+    font-size: 18px;
+    border-bottom: 1px solid #666;
+    padding-bottom: 5px;
+    margin-top: 40px;
+    color: #111;
+}
+h3 {
+    font-size: 15px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+p, li {
+    font-size: 14px;
+}
+ul, ol {
+    margin-left: 20px;
+    margin-bottom: 15px;
+}
+li {
+    margin-bottom: 5px;
+}
+blockquote {
+    border-left: 3px solid #ccc;
+    padding-left: 15px;
+    color: #555;
+    background-color: #f9f9f9;
+    margin: 15px 0;
+    padding: 10px 15px;
+}
+code {
+    font-family: Monaco, Consolas, 'Courier New', Courier, monospace;
+    background-color: #f4f4f4;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-size: 90%;
+}
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 20px 0;
+}
+th, td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+}
+th {
+    background-color: #f2f2f2;
+}
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 15px auto;
+}
+strong, b {
+    font-weight: normal;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+div[align="center"] {
+    text-align: center;
+    margin: 20px 0;
+}
+div[align="center"] p {
+    font-size: 12px;
+    color: #666;
+    margin-top: 5px;
+}
+.download-container {
+    text-align: center;
+    margin: 20px 0 30px 0;
+}
+.download-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #333;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    border: 1px solid #333;
+    transition: all 0.2s ease;
+}
+.download-btn:hover {
+    background-color: #f4f4f4;
+    color: #333;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+    </style>
+    <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        enableMenu: false
+      }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div class="download-container">
+        <a href="fluid_dynamics_exam2.pdf" download class="download-btn">📄 PDF版問題用紙をダウンロード</a>
+    </div>
+    <h1>2025年度 流体力学II 期末試験問題</h1>
+<hr />
+<h2>第1問 (33点)</h2>
+<p>平板上に発達する層流境界層の速度分布の近似、および流れのはく離（剥離）の発生条件に関する以下の問いに答えよ。</p>
+<p>平板の前縁（リーディングエッジ）を原点 $O$ とし、平板に沿った主流方向（下流方向）に $x$ 軸、平板に垂直で壁面から離れる方向に $y$ 軸をとる（図1参照）。流体の密度を $\rho$、粘性係数を $\mu$、動粘性係数を $\nu = \mu/\rho$ とする。また、境界層の外縁における主流速度を $U$、位置 $x$ における境界層厚さを $\delta(x)$ とする。</p>
+<div align="center">
+  <img src="images/boundary_layer.png" width="80%" alt="図1 平板上の層流境界層の概略図">
+  <p>図1 平板上の層流境界層の概略図</p>
+</div>
+
+<p>境界層内の流速（流れ方向の速度成分） $u(y)$ を、以下の3次多項式で近似する。
+$$ u(y) = U \left[ A + B \left(\frac{y}{\delta}\right) + C \left(\frac{y}{\delta}\right)^2 + D \left(\frac{y}{\delta}\right)^3 \right] \quad \cdots \text{(1)} $$
+ここで、 $A, B, C, D$ は $x$ のみに依存する（すなわち $y$ に依存しない）無次元係数である。</p>
+<p><strong>(a)</strong> 境界層における以下の物理的な境界条件を考慮して、係数 $A, B, D$ を $C$ を用いて表すことを考える。
+1. <strong>壁面での粘着条件（滑りなし条件）</strong>: 壁面（$y = 0$）で流体は滑らない。すなわち、 $u(0) = 0$
+2. <strong>境界層外縁での主流接続条件</strong>: 境界層の外縁（$y = \delta$）で速度は主流速度に一致する。すなわち、 $u(\delta) = U$
+3. <strong>境界層外縁での速度勾配条件</strong>: 境界層の外縁（$y = \delta$）で速度分布は滑らかに主流に接続する。すなわち、 $\left.\frac{\partial u}{\partial y}\right|_{y=\delta} = 0$</p>
+<p>まず、式(1)を $y$ で偏微分して得られる速度勾配の式：
+$$ \frac{\partial u}{\partial y} = \frac{U}{\delta} \left[ B + 2C \left(\frac{y}{\delta}\right) + 3D \left(\frac{y}{\delta}\right)^2 \right] \quad \cdots \text{(2)} $$
+および上記の境界条件を適用すると、係数 $A, B, D$ は $C$ を用いて以下のように整理される。
+$$ A = a_1 + a_2 C $$
+$$ B = a_3 + a_4 C $$
+$$ D = a_5 + a_6 C $$
+定数 $a_1 \sim a_6$ の値を求めよ。（18点、各3点）</p>
+<p><strong>(b)</strong> 壁面（$y = 0$）における流体の運動方程式（モメンタム方程式）を考える。
+二次元の非圧縮性粘性流体に対する境界層方程式（$x$ 方向）は、圧力勾配を $\frac{dp}{dx}$ とすると次式で与えられる。
+$$ u \frac{\partial u}{\partial x} + v \frac{\partial u}{\partial y} = -\frac{1}{\rho} \frac{dp}{dx} + \nu \frac{\partial^2 u}{\partial y^2} $$
+壁面（$y = 0$）においては、粘着条件 $u(0) = 0$ および壁面が不透過である条件 $v(0) = 0$ により、左辺の対流項（慣性項）はゼロとなる。これより、壁面における粘性項と圧力勾配の釣り合い関係を表す以下の関係式が導かれる。
+$$ \mu \left.\frac{\partial^2 u}{\partial y^2}\right|_{y=0} = \frac{dp}{dx} \quad \cdots \text{(3)} $$
+式(1)を $y$ で2階偏微分すると、次式を得る。
+$$ \frac{\partial^2 u}{\partial y^2} = \frac{U}{\delta^2} \left[ 2C + 6D \left(\frac{y}{\delta}\right) \right] $$
+これを用いて、壁面（$y = 0$）における2階微分値 $\left.\frac{\partial^2 u}{\partial y^2}\right|_{y=0}$ を求め、式(3)の釣り合い関係に代入して整理することで、係数 $C$ を以下の形で表せ。
+$$ C = b_1 \mu^{b_2} U^{b_3} \delta^{b_4} \left(\frac{dp}{dx}\right)^{b_5} $$
+定数 $b_1 \sim b_5$ の値を求めよ。（10点、各2点）</p>
+<p><strong>(c)</strong> 平板表面における流れのはく離（剥離）の発生条件について考える。
+流体が下流に向かって圧力が上昇する領域（逆圧力勾配、 $\frac{dp}{dx} > 0$）に進むとき、壁面近傍の流体は粘性力と圧力勾配の双方から減速作用を受け、極限状態では逆流が発生する。この逆流の発生（はく離）が開始する臨界条件は、壁面での速度勾配がゼロになること、すなわち $\left.\frac{\partial u}{\partial y}\right|_{y=0} = 0$ であり、はく離が発生する条件は壁面での速度勾配が負、すなわち $\left.\frac{\partial u}{\partial y}\right|_{y=0} < 0$ と等価である。
+1. 小問(a)で得られた速度勾配の式および係数 $B$ の表現を用いることで、はく離が発生する条件を係数 $C$ に関する不等式：
+   $$ C \ [c_1] \ 3 $$
+   の形で表せ。ここで $[c_1]$ には不等号（$>, <, \ge, \le$ のいずれか）が入る。（1点）
+2. 上記の不等式に小問(b)の結果を代入し、はく離が発生するための逆圧力勾配条件を以下の形で表せ。
+   $$ \frac{dp}{dx} > c_2 \mu^{c_3} U^{c_4} \delta^{c_5} $$
+   定数 $c_2 \sim c_5$ の値を求めよ。（4点、各1点）</p>
+<hr />
+<h2>第2問 (35点)</h2>
+<p>一様流 $U$ 中に置かれた半径 $R$ の2次元円柱の周りの2次元非圧縮・非粘性流体（ポテンシャル流）および、はく離流を考慮した簡易抗力モデルに関する以下の問いに答えよ。</p>
+<p>二次元の複素平面 $z = x + iy$ において、原点 $O$ に置かれた半径 $R$ の円柱を考える。極座標系 $(r, \theta)$（$z = re^{i\theta}$）を導入し、 $x$ direction 正の向きに一様流 $U$ が吹いているものとする（図2参照）。</p>
+<div align="center">
+  <img src="images/cylinder_coordinates.png" width="60%" alt="図2 一様流中の円柱と座標系">
+  <p>図2 一様流中の円柱と座標系</p>
+</div>
+
+<p><strong>(a)</strong> この流動を表す複素ポテンシャル $W(z)$ は、二重湧出しと一様流の重ね合わせにより、以下のように与えられる。
+$$ W(z) = U \left( z + \frac{R^2}{z} \right) $$
+複素ポテンシャル $W(z)$ と速度ポテンシャル $\phi(r, \theta)$ の関係は $W(z) = \phi + i\psi$（$\psi$ は流れの関数）で定義される。
+1. $z = re^{i\theta} = r(\cos\theta + i\sin\theta)$ を代入して、実部を比較することにより、速度ポテンシャル $\phi(r, \theta)$ が次式で与えられることを示せ。
+   $$ \phi(r, \theta) = U \left( r + \frac{R^2}{r} \right) \cos\theta $$
+2. 極座標における動径方向流速 $u_r$ および周方向流速 $u_\theta$ は速度ポテンシャルを用いてそれぞれ $u_r = \frac{\partial \phi}{\partial r}$、 $u_\theta = \frac{1}{r} \frac{\partial \phi}{\partial \theta}$ と表される。これらを偏微分により計算し、以下の形に整理せよ。
+   $$ u_r = A_1 \left( 1 + A_2 \frac{R^2}{r^2} \right) A_3 $$
+   $$ u_\theta = A_4 \left( 1 + A_5 \frac{R^2}{r^2} \right) A_6 $$
+    $A_1 \sim A_6$ に入る適切な変数または数式を答えよ。（18点、各3点）</p>
+<p><strong>(b)</strong> 円柱表面（$r = R$）において、流速成分は $u_r = 0$, $u_\theta = -2U\sin\theta$ となる。無限遠方における圧力を $p_\infty$、流体の密度を $\rho$ とするとき、ベルヌーイの定理：
+$$ p + \frac{1}{2}\rho (u_r^2 + u_\theta^2) = p_\infty + \frac{1}{2}\rho U^2 $$
+を用いて、円柱表面上の圧力分布 $p(\theta)$ を以下の形で表せ。
+$$ p(\theta) = p_\infty + \frac{1}{2}\rho U^2 ( 1 + B_1 B_2 ) $$
+定数 $B_1$ および変数を含む数式 $B_2$ を求めよ。（4点、各2点）</p>
+<p><strong>(c)</strong> 円柱表面の微小面要素 $dS = R d\theta$（単位奥行きあたり）に働く流体圧による力について考える。圧力 $p$ は面に垂直に内向きに働くため、その力ベクトルは $-p \vec{n} dS = -p (\cos\theta, \sin\theta) R d\theta$ となる。円柱に働く抗力（$x$ 方向の力成分） $D_p$ の定義式が、表面圧力分布 $p(\theta)$ を用いて上記のように表される理由を簡潔に説明せよ。（3点）
+$$ D_p = \int_{-\pi}^{\pi} -p(\theta) R \cos\theta d\theta $$</p>
+<p><strong>(d)</strong> 実際の粘性流体では、円柱の後流側（下流側）において境界層のはく離が生じるため、圧力はポテンシャル流のように後面で回復せず、低下したままほぼ一定となる。ここでは、このはく離の影響を模擬した以下の簡易抗力モデルを仮定する。
+- <strong>円柱の前面（上流側）</strong>: $\pi/2 \le |\theta| \le \pi$ の領域では、圧力分布 $p(\theta)$ は (b) で求めたポテンシャル流の圧力分布に従う。
+- <strong>円柱の後面（下流側・はく離域）</strong>: $-\pi/2 \le \theta \le \pi/2$ の領域では、圧力ははく離点（$\theta = \pm \pi/2$）におけるポテンシャル流の圧力で一定値 $p_c$ をとる。すなわち、 $p(\theta) = p(\pi/2) = p_\infty - \frac{3}{2}\rho U^2$ とする。</p>
+<p>円柱形状および圧力分布の上下対称性（$p(\theta) = p(- \theta)$）を考慮すると、単位奥行きあたりの抗力 $D_p$ は、積分範囲を前面と後面で分割することにより以下の式で与えられる。
+$$ \frac{D_p}{2} = 2R\rho U^2 \int_0^{\pi/2} \cos\theta d\theta + 2R\rho U^2 \int_{\pi/2}^\pi \cos\theta \sin^2\theta d\theta $$
+この積分の第2項において、三角関数の公式 $\sin^2\theta \cos\theta = \frac{1}{4}(\cos\theta - \cos 3\theta)$ を用いるか、あるいは置換積分を適用して積分を実行せよ。全体の積分を計算することにより、抗力 $D_p$ が以下のようになることを示せ。
+$$ D_p = \frac{D_2}{D_1} R^{D_3} \rho^{D_4} U^{D_5} $$
+定数 $D_1 \sim D_5$ の値を求めよ。（ただし、 $D_1, D_2$ は互いに素な整数とする）（5点、各1点）</p>
+<p><strong>(e)</strong> この円柱の主流に対する投影面積（単位奥行きあたり）を $S$ とする。 $S$ は半径 $R$ を用いてどのように表されるか。以下の式の定数 $E_1 \sim E_3$ の値を求めよ。（3点、各1点）
+$$ S = E_1 R^{E_3} U^{E_2} $$</p>
+<p><strong>(f)</strong> 抗力係数 $C_D$ は以下のように定義される。
+$$ D_p = C_D \cdot \frac{1}{2}\rho U^2 S $$
+小問(d)および(e)の結果を用いて、この簡易モデルにおける円柱の抗力係数 $C_D$ の値を求め、小数第1位までの近似値（$C_D \approx F_1.F_2$）で答えよ（ここで $F_1, F_2$ はそれぞれ1桁の整数）。（2点、各1点）</p>
+<hr />
+<h2>第3問 (10点)</h2>
+<p>一様な風の中に置かれ、中心軸の回りに回転する円筒に働く揚力（マグヌス効果）の発生メカニズムについて、以下の問いに答えよ。</p>
+<p>図3のように、鉛直上向き（$y$ 方向）に一様な風 $U$ が吹いており、その中に中心軸が紙面に垂直な円筒が置かれている。</p>
+<div align="center">
+  <img src="images/cylinder_wind.png" width="60%" alt="図3 鉛直上向きの一様流中に置かれた円筒">
+  <p>図3 鉛直上向きの一様流中に置かれた円筒</p>
+</div>
+
+<p>この円筒を回転させることで、マグヌス効果により円筒に<strong>水平右向き</strong>（$+x$ 方向）の揚力を発生させたい。</p>
+<p><strong>(a)</strong> 円筒に働く揚力の向きを水平右向きにするためには、円筒を「時計回り」または「反時計回り」のどちらの方向に回転させればよいか答えよ。（3点）</p>
+<p><strong>(b)</strong> 円筒を(a)で答えた方向に回転させたとき、円筒の「右側（$x > 0$）」と「左側（$x < 0$）」のどちらにおいて、円筒表面の運動方向が一様流（風）の向きと同方向になるか。また、これにより円筒から見た合成風速は「右側」と「左側」のどちらが速くなるか答えよ。（3点）</p>
+<p><strong>(c)</strong> ベルヌーイの定理に基づき、小問(b)で答えた左右の風速の違いがどのように圧力差を生み出し、結果として右向きの揚力が発生するのか、そのメカニズムを簡潔に説明せよ。（4点）</p>
+</body>
+</html>
